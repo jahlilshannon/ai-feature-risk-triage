@@ -274,6 +274,12 @@ If it ever starts functioning as a rubber stamp, it has failed at the thing it w
 
 ---
 
+## Changing this repo
+
+`main` is protected. Every change goes through a pull request, and the `guardrails`, `links` and `engine` checks must pass before it can merge. For an AI review, comment `@coderabbitai review` on the pull request. This repository has fewer than 10 stars, so CodeRabbit does not review automatically. Its settings are in `.coderabbit.yaml`.
+
+---
+
 ## Status
 
 Early. The scoring bands have not been tested against real features.
