@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: quiet
+  high_level_summary: true
+  review_status: true
+  poem: false
+  path_instructions:
+    - path: "**"
+      instructions: >-
+        This is a public personal repository. Besides code and content issues, flag anything
+        that looks like employer-internal information: internal team, product, project or
+        system names; names of colleagues or other people; unreleased product status;
+        security events or exceptions; internal cost, budget or usage figures; internal
+        metrics; or vendor strategy. Public content should describe outcomes, not internal
+        details. Also flag em-dashes, which this repository's style rules do not allow.
