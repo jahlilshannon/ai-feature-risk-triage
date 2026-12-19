@@ -4,11 +4,12 @@
 631 stories
 2,166
 SAFe [56] Agilist
-\$[0-9][0-9,.]*[kmb]? (of|in|on) (ai|llm|model|token|api|tool|copilot|claude|openai)
-(ai|llm|token|api|tool|model|copilot|claude) (usage|spend|spending|cost|costs|budget|bill)[^.]*\$[0-9]
+\$[0-9][0-9,.]*[kmb]?( [a-z]+)? (of|in|on|for) (ai|llm|models?|tokens?|api|tools?|tooling|copilot|claude|openai)\b
+\b(ai|llm|token|api|tool|tooling|model|copilot|claude)( [a-z]+)? (usage|spend|spending|cost|costs|budget|bill)\b[^$]{0,80}\$[0-9]
 technical preview
-security (event|exception|breach|incident)
-governance (approval|sign-off|signoff)
-approved by [^.]*governance
-(data|privacy|production|customer) incident
-incident (report|ticket|number|postmortem|post-mortem)
+\bsecurity (event|exception|breach|incident)s?\b
+\bgovernance( [a-z-]+)? (approval|sign-off|signoff)
+\bapproved by .{0,60}governance
+\b(data|privacy|production|customer) incidents?\b
+\bincident (report|ticket|number|postmortem|post-mortem)s?\b
+\bincident #?[0-9]
