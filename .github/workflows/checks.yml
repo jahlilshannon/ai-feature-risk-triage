@@ -17,6 +17,22 @@ jobs:
             exit 1
           fi
           echo "No banned terms."
+      - name: Banned terms in rendered text
+        run: |
+          # Second pass on the text a reader sees, so a line break, inline tag
+          # or &nbsp; inside a phrase can't slip past the check above.
+          set -o pipefail
+          found=0
+          while IFS= read -r f; do
+            if python3 .github/render-text.py "$f" | grep -oiE -f .github/banned-patterns.txt | sed "s|^|$f (rendered): |"; then
+              found=1
+            fi
+          done < <(git ls-files '*.html' '*.md' ':!:.github/*')
+          if [ "$found" = 1 ]; then
+            echo "::error::Banned term found in rendered text (see matches above). Rules live in .github/banned-patterns.txt."
+            exit 1
+          fi
+          echo "No banned terms in rendered text."
   links:
     name: links
     runs-on: ubuntu-latest
