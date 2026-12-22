@@ -1,5 +1,5 @@
 name: AI Feature Risk Triage check
-description: Fail the build when an AI feature's risk assessment is missing, expired, or stale because its model, prompt, data sources or answers changed.
+description: Fail the build when an AI feature's risk assessment is missing, expired, or stale after a model, prompt or data change.
 branding:
   icon: shield
   color: orange
